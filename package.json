@@ -2,9 +2,12 @@
   "name": "job-tracker",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev --webpack",
-    "build": "node ./node_modules/next/dist/bin/next build --webpack",
+    "build": "prisma migrate deploy && node ./node_modules/next/dist/bin/next build --webpack",
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "eslint",
     "db:diagnose": "node scripts/diagnose-postgres-cli.mjs",

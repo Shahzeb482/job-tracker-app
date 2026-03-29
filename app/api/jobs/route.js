@@ -21,13 +21,12 @@ export async function GET() {
       jobs,
     });
   } catch (error) {
-    console.error("Database connection test failed:", error);
+    console.error("[api/jobs] GET failed:", error);
 
     return NextResponse.json(
       {
         ok: false,
-        message: "Database connection failed",
-        error: error.message,
+        message: "Unable to load jobs right now. Please try again later.",
       },
       { status: 500 }
     );
